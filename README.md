@@ -159,3 +159,15 @@ lib/              # tipos, merge de prompt, storage híbrido (DB + localStorage)
 db/schema.sql     # schema de referência do Postgres
 public/brand/     # logo (SVG fonte + PNGs exportados)
 ```
+
+## Estado (25/12/2026)
+
+Código fechado em PR de consolidação: classes de cor do tema corrigidas,
+arquivos duplicados removidos e checkout Paddle respondendo erro honesto
+(503) enquanto a cobrança não estiver configurada. Para vender de verdade
+faltam decisões e contas do dono, nada disso está no código: conta Paddle
+com produtos reais (IDs em `PADDLE_PRODUCT_*`, hoje placeholder), Clerk,
+Neon/Blob e faturamento Google para o Gemini — variáveis em `.env.example`.
+Sem essas contas o app roda local-first (localStorage) com as chaves de IA.
+Preços exibidos (Gratuito, Pro R$ 49, Igreja R$ 149) são os definidos em
+`lib/plans.ts` e precisam ser confirmados antes de divulgar.

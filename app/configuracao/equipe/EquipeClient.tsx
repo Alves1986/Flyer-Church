@@ -164,7 +164,7 @@ export default function EquipeClient({ initialOrg, initialUser }: EquipeClientPr
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="text-center text-[MUTED]"
+          className="text-center text-[#A69C87]"
         >
           Carregando...
         </motion.div>
@@ -175,7 +175,7 @@ export default function EquipeClient({ initialOrg, initialUser }: EquipeClientPr
   function MemberAvatar({ firstName, lastName, email }: { firstName: string | null; lastName: string | null; email: string }) {
     const initials = [firstName, lastName].filter(Boolean).map((s) => s?.[0]).join("").toUpperCase() || email[0].toUpperCase();
     return (
-      <div className="h-10 w-10 rounded-full bg-[#B8860B]/20 border-2 border-[BORDER] flex items-center justify-center text-[10px] font-black text-[GOLD_DARK]">
+      <div className="h-10 w-10 rounded-full bg-[#B8860B]/20 border-2 border-[#2A2418] flex items-center justify-center text-[10px] font-black text-[#9A6B08]">
         {initials}
       </div>
     );
@@ -184,8 +184,8 @@ export default function EquipeClient({ initialOrg, initialUser }: EquipeClientPr
   return (
     <div className="mx-auto max-w-4xl py-8 px-4">
       <div className="mb-8">
-        <h1 className="font-display text-3xl tracking-wide text-[FG]">Equipe</h1>
-        <p className="mt-2 text-[MUTED]">
+        <h1 className="font-display text-3xl tracking-wide text-[#F5F0E4]">Equipe</h1>
+        <p className="mt-2 text-[#A69C87]">
           Gerencie membros e permissões da {org.name}
         </p>
       </div>
@@ -194,21 +194,21 @@ export default function EquipeClient({ initialOrg, initialUser }: EquipeClientPr
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border-2 border-[BORDER] bg-[SURFACE]/60 p-6"
+        className="rounded-2xl border-2 border-[#2A2418] bg-[#12100C]/60 p-6"
       >
-        <h2 className="mb-4 font-display text-xl text-[FG]">Convidar novo membro</h2>
+        <h2 className="mb-4 font-display text-xl text-[#F5F0E4]">Convidar novo membro</h2>
         <form onSubmit={handleInvite} className="flex flex-col sm:flex-row gap-3">
           <input
             value={newMemberEmail}
             onChange={(e) => setNewMemberEmail(e.target.value)}
             placeholder="email@exemplo.com"
             type="email"
-            className="flex-1 rounded-xl border-2 border-[BORDER] bg-[SURFACE]/70 px-4 py-3 text-sm text-[FG] outline-none transition-colors placeholder:text-[MUTED]/60 focus:border-[#B8860B]/50"
+            className="flex-1 rounded-xl border-2 border-[#2A2418] bg-[#12100C]/70 px-4 py-3 text-sm text-[#F5F0E4] outline-none transition-colors placeholder:text-[#A69C87]/60 focus:border-[#B8860B]/50"
           />
           <select
             value={newMemberRole}
             onChange={(e) => setNewMemberRole(e.target.value as Member["role"])}
-            className="w-full sm:w-48 rounded-xl border-2 border-[BORDER] bg-[SURFACE]/70 px-3 py-3 text-sm text-[FG] outline-none transition-colors focus:border-[#B8860B]/50"
+            className="w-full sm:w-48 rounded-xl border-2 border-[#2A2418] bg-[#12100C]/70 px-3 py-3 text-sm text-[#F5F0E4] outline-none transition-colors focus:border-[#B8860B]/50"
           >
             <option value="designer">Designer</option>
             <option value="editor">Editor</option>
@@ -219,7 +219,7 @@ export default function EquipeClient({ initialOrg, initialUser }: EquipeClientPr
             disabled={inviting || !newMemberEmail.trim() || !newMemberEmail.includes("@")}
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.98 }}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[GOLD] px-6 py-3 text-sm font-bold text-[INK] shadow-[0_0_20px_rgba(184,134,11,0.2)] disabled:cursor-not-allowed disabled:opacity-40 hover:bg-[#DCC177] transition-all"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#B8860B] px-6 py-3 text-sm font-bold text-[#0B0A08] shadow-[0_0_20px_rgba(184,134,11,0.2)] disabled:cursor-not-allowed disabled:opacity-40 hover:bg-[#DCC177] transition-all"
           >
             {inviting ? <Loader2 className="h-5 w-5 animate-spin" /> : <Plus className="h-5 w-5" />}
             Convidar
@@ -232,22 +232,22 @@ export default function EquipeClient({ initialOrg, initialUser }: EquipeClientPr
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="mt-6 rounded-2xl border-2 border-[BORDER] bg-[SURFACE]/60 overflow-hidden"
+        className="mt-6 rounded-2xl border-2 border-[#2A2418] bg-[#12100C]/60 overflow-hidden"
       >
         {loading ? (
           <div className="p-6 space-y-4">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-16 animate-pulse rounded-xl bg-[BORDER] border-2 border-[BORDER]" />
+              <div key={i} className="h-16 animate-pulse rounded-xl bg-[#2A2418] border-2 border-[#2A2418]" />
             ))}
           </div>
         ) : (
-          <div className="divide-y-2 divide-[BORDER]">
+          <div className="divide-y-2 divide-[#2A2418]">
             {members.map((member) => (
               <motion.div
                 key={member.id}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="flex items-center justify-between px-6 py-4 hover:bg-[GOLD]/5 transition-colors"
+                className="flex items-center justify-between px-6 py-4 hover:bg-[#B8860B]/5 transition-colors"
               >
                 <div className="flex items-center gap-4">
                   <MemberAvatar
@@ -256,12 +256,12 @@ export default function EquipeClient({ initialOrg, initialUser }: EquipeClientPr
                     email={member.email}
                   />
                   <div>
-                    <p className="font-medium text-[FG]">
+                    <p className="font-medium text-[#F5F0E4]">
                       {member.firstName || member.lastName
                         ? `${member.firstName ?? ""} ${member.lastName ?? ""}`.trim()
                         : member.email}
                     </p>
-                    <p className="text-sm text-[MUTED]">{member.email}</p>
+                    <p className="text-sm text-[#A69C87]">{member.email}</p>
                     <div className="flex items-center gap-2 mt-1">
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${
@@ -282,11 +282,11 @@ export default function EquipeClient({ initialOrg, initialUser }: EquipeClientPr
                           </>
                         )}
                       </span>
-                      <span className="rounded-full border-2 px-2 py-0.5 text-[10px] font-medium text-[FG] border-[BORDER] bg-[GOLD]/5">
+                      <span className="rounded-full border-2 px-2 py-0.5 text-[10px] font-medium text-[#F5F0E4] border-[#2A2418] bg-[#B8860B]/5">
                         {ROLE_LABELS[member.role]}
                       </span>
                       {member.role === "owner" && (
-                        <Shield className="h-3.5 w-3.5 text-[GOLD]" aria-label="Proprietário" />
+                        <Shield className="h-3.5 w-3.5 text-[#B8860B]" aria-label="Proprietário" />
                       )}
                     </div>
                   </div>
@@ -297,7 +297,7 @@ export default function EquipeClient({ initialOrg, initialUser }: EquipeClientPr
                     <button
                       onClick={() => handleRoleChange(member.id, member.role)}
                       disabled={!canManage(currentUserRole, member.role) || member.userId === currentUserId}
-                      className="p-2 rounded-lg text-[MUTED] hover:text-[GOLD_DARK] hover:bg-[GOLD]/10 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                      className="p-2 rounded-lg text-[#A69C87] hover:text-[#9A6B08] hover:bg-[#B8860B]/10 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                       title="Reenviar convite"
                     >
                       <Send className="h-4 w-4" />
@@ -307,7 +307,7 @@ export default function EquipeClient({ initialOrg, initialUser }: EquipeClientPr
                   <div className="relative">
                     <button
                       onClick={() => setRoleMenuOpen(roleMenuOpen === member.id ? null : member.id)}
-                      className="p-2 rounded-lg text-[MUTED] hover:text-[FG] hover:bg-[GOLD]/10 transition-colors"
+                      className="p-2 rounded-lg text-[#A69C87] hover:text-[#F5F0E4] hover:bg-[#B8860B]/10 transition-colors"
                     >
                       <MoreVertical className="h-4 w-4" />
                     </button>
@@ -317,21 +317,21 @@ export default function EquipeClient({ initialOrg, initialUser }: EquipeClientPr
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
-                        className="absolute right-0 mt-1 w-40 rounded-xl border-2 border-[BORDER] bg-[SURFACE] py-1 shadow-[0_20px_50px_-12px_#B8860B/10] z-10"
+                        className="absolute right-0 mt-1 w-40 rounded-xl border-2 border-[#2A2418] bg-[#12100C] py-1 shadow-[0_20px_50px_-12px_#B8860B/10] z-10"
                       >
                         {ROLE_HIERARCHY.filter((r) => canManage(currentUserRole, r) && r !== member.role).map((r) => (
                           <button
                             key={r}
                             onClick={() => handleRoleChange(member.id, r)}
-                            className={`w-full flex items-center gap-2 px-3 py-2 text-sm text-[FG] hover:bg-[GOLD]/5 hover:text-[GOLD_DARK] ${
-                              editRole === r ? "bg-[GOLD]/10 text-[GOLD_DARK]" : ""
+                            className={`w-full flex items-center gap-2 px-3 py-2 text-sm text-[#F5F0E4] hover:bg-[#B8860B]/5 hover:text-[#9A6B08] ${
+                              editRole === r ? "bg-[#B8860B]/10 text-[#9A6B08]" : ""
                             }`}
                           >
                             {editRole === r && <Check className="h-4 w-4" />}
                             {ROLE_LABELS[r]}
                           </button>
                         ))}
-                        <hr className="my-1 border-[BORDER]" />
+                        <hr className="my-1 border-[#2A2418]" />
                         {canManage(currentUserRole, member.role) && member.userId !== currentUserId && (
                           <button
                             onClick={() => handleRemove(member.id)}
@@ -349,7 +349,7 @@ export default function EquipeClient({ initialOrg, initialUser }: EquipeClientPr
             ))}
 
             {members.length === 0 && (
-              <div className="p-8 text-center text-[MUTED]">
+              <div className="p-8 text-center text-[#A69C87]">
                 Nenhum membro além de você. Convide sua equipe acima!
               </div>
             )}

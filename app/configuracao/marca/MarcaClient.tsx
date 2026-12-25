@@ -41,7 +41,7 @@ function CampoLista({ label, valor, onChange, rows = 3 }: {
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium text-[MUTED]">
+      <label className="mb-1.5 block text-xs font-medium text-[#A69C87]">
         {label}
       </label>
       <textarea
@@ -49,7 +49,7 @@ function CampoLista({ label, valor, onChange, rows = 3 }: {
         onChange={(e) => onChange(paraLista(e.target.value))}
         rows={rows}
         placeholder="Um item por linha"
-        className="w-full rounded-xl border-2 border-[BORDER] bg-[SURFACE]/70 px-4 py-2.5 text-sm leading-relaxed text-[FG] outline-none transition-colors placeholder:text-[MUTED]/40 focus:border-[#B8860B]/50"
+        className="w-full rounded-xl border-2 border-[#2A2418] bg-[#12100C]/70 px-4 py-2.5 text-sm leading-relaxed text-[#F5F0E4] outline-none transition-colors placeholder:text-[#A69C87]/40 focus:border-[#B8860B]/50"
       />
     </div>
   );
@@ -63,14 +63,14 @@ function CampoTexto({ label, valor, onChange, placeholder }: {
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium text-[MUTED]">
+      <label className="mb-1.5 block text-xs font-medium text-[#A69C87]">
         {label}
       </label>
       <input
         value={valor}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-xl border-2 border-[BORDER] bg-[SURFACE]/70 px-4 py-3 text-sm text-[FG] outline-none transition-colors placeholder:text-[MUTED]/60 focus:border-[#B8860B]/50"
+        className="w-full rounded-xl border-2 border-[#2A2418] bg-[#12100C]/70 px-4 py-3 text-sm text-[#F5F0E4] outline-none transition-colors placeholder:text-[#A69C87]/60 focus:border-[#B8860B]/50"
       />
     </div>
   );
@@ -79,10 +79,10 @@ function CampoTexto({ label, valor, onChange, placeholder }: {
 function SecaoTitulo({ titulo, descricao }: { titulo: string; descricao?: string }) {
   return (
     <div className="mb-6">
-      <h3 className="font-display text-xl tracking-wide text-[FG]">
+      <h3 className="font-display text-xl tracking-wide text-[#F5F0E4]">
         {titulo}
       </h3>
-      {descricao && <p className="mt-1 text-sm text-[MUTED]">{descricao}</p>}
+      {descricao && <p className="mt-1 text-sm text-[#A69C87]">{descricao}</p>}
     </div>
   );
 }
@@ -222,7 +222,7 @@ export default function MarcaClient({ initialOrg, initialUser, initialBrandDna }
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="text-center text-[MUTED]"
+          className="text-center text-[#A69C87]"
         >
           Carregando identidade da marca...
         </motion.div>
@@ -233,13 +233,13 @@ export default function MarcaClient({ initialOrg, initialUser, initialBrandDna }
   return (
     <>
       <div className="mx-auto max-w-4xl">
-        <p className="mb-2 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[GOLD_DARK]">
+        <p className="mb-2 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#9A6B08]">
           <Fingerprint size={13} /> Identidade da marca
         </p>
-        <h1 className="mb-2 font-display text-4xl tracking-wide text-[FG]">
+        <h1 className="mb-2 font-display text-4xl tracking-wide text-[#F5F0E4]">
           Brand DNA da igreja
         </h1>
-        <p className="mb-10 max-w-lg text-sm text-[MUTED]">
+        <p className="mb-10 max-w-lg text-sm text-[#A69C87]">
           Responda algumas perguntas curtas e, se quiser, anexe flyers já
           aprovados. A IA propõe um perfil visual estruturado — paleta,
           tipografia, composição e tom — que você revisa e aprova antes de ele
@@ -253,7 +253,7 @@ export default function MarcaClient({ initialOrg, initialUser, initialBrandDna }
         )}
 
         {/* Seção: gerar proposta */}
-        <div className="mb-10 grid grid-cols-1 gap-5 rounded-2xl border-2 border-[BORDER] bg-[SURFACE]/40 p-6">
+        <div className="mb-10 grid grid-cols-1 gap-5 rounded-2xl border-2 border-[#2A2418] bg-[#12100C]/40 p-6">
           <SecaoTitulo
             titulo="Gerar proposta com IA"
             descricao="Preencha o básico e a IA analisa referências (se houver) para sugerir paleta, tipografia, composição e tom."
@@ -297,7 +297,7 @@ export default function MarcaClient({ initialOrg, initialUser, initialBrandDna }
             />
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-[FG]">
+              <label className="mb-2 block text-sm font-medium text-[#F5F0E4]">
                 Flyers de referência já aprovados (opcional, até 2)
               </label>
               <div className="grid grid-cols-2 gap-4 sm:max-w-sm">
@@ -307,7 +307,7 @@ export default function MarcaClient({ initialOrg, initialUser, initialBrandDna }
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[MUTED]">
+              <label className="mb-1.5 block text-xs font-medium text-[#A69C87]">
                 Sua chave de API da OpenRouter (opcional)
               </label>
               <input
@@ -316,9 +316,9 @@ export default function MarcaClient({ initialOrg, initialUser, initialBrandDna }
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
                 placeholder="sk-or-v1-..."
-                className="w-full rounded-xl border-2 border-[BORDER] bg-[SURFACE]/70 px-3 py-2.5 text-sm text-[FG] outline-none transition-colors placeholder:text-[MUTED]/40 focus:border-[#B8860B]/50"
+                className="w-full rounded-xl border-2 border-[#2A2418] bg-[#12100C]/70 px-3 py-2.5 text-sm text-[#F5F0E4] outline-none transition-colors placeholder:text-[#A69C87]/40 focus:border-[#B8860B]/50"
               />
-              <p className="mt-1.5 text-xs text-[MUTED]">
+              <p className="mt-1.5 text-xs text-[#A69C87]">
                 Mesma chave usada em Novo template. Se o projeto já tiver
                 OPENROUTER_API_KEY configurada na Vercel, pode deixar em branco.
               </p>
@@ -330,7 +330,7 @@ export default function MarcaClient({ initialOrg, initialUser, initialBrandDna }
               onClick={propor}
               whileHover={{ scale: 1.01 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex w-fit items-center gap-2 rounded-xl border-2 border-[BORDER] bg-[GOLD]/10 px-5 py-3 text-sm font-medium text-[GOLD_DARK] transition-colors disabled:cursor-not-allowed disabled:opacity-40 hover:border-[#B8860B]/50"
+              className="inline-flex w-fit items-center gap-2 rounded-xl border-2 border-[#2A2418] bg-[#B8860B]/10 px-5 py-3 text-sm font-medium text-[#9A6B08] transition-colors disabled:cursor-not-allowed disabled:opacity-40 hover:border-[#B8860B]/50"
             >
               {status === "propondo" ? (
                 <>
@@ -524,7 +524,7 @@ export default function MarcaClient({ initialOrg, initialUser, initialBrandDna }
           onClick={() => salvar(true)}
           whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.98 }}
-          className="inline-flex items-center gap-2 rounded-full bg-[GOLD] px-6 py-3 text-sm font-bold text-[INK] shadow-[0_0_20px_rgba(184,134,11,0.2)] disabled:cursor-not-allowed disabled:opacity-30 hover:bg-[#DCC177] transition-all"
+          className="inline-flex items-center gap-2 rounded-full bg-[#B8860B] px-6 py-3 text-sm font-bold text-[#0B0A08] shadow-[0_0_20px_rgba(184,134,11,0.2)] disabled:cursor-not-allowed disabled:opacity-30 hover:bg-[#DCC177] transition-all"
         >
           <ShieldCheck size={16} /> Aprovar e salvar
         </motion.button>
@@ -534,14 +534,14 @@ export default function MarcaClient({ initialOrg, initialUser, initialBrandDna }
           onClick={() => salvar(false)}
           whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.98 }}
-          className="inline-flex items-center gap-2 rounded-full border-2 border-[BORDER] px-6 py-3 text-sm font-medium text-[FG] disabled:cursor-not-allowed disabled:opacity-30 hover:border-[#B8860B] hover:text-[GOLD_DARK] transition-all"
+          className="inline-flex items-center gap-2 rounded-full border-2 border-[#2A2418] px-6 py-3 text-sm font-medium text-[#F5F0E4] disabled:cursor-not-allowed disabled:opacity-30 hover:border-[#B8860B] hover:text-[#9A6B08] transition-all"
         >
           <Save size={16} /> Salvar como rascunho
         </motion.button>
-        {salvo && <span className="text-xs text-[MUTED]">Salvo.</span>}
+        {salvo && <span className="text-xs text-[#A69C87]">Salvo.</span>}
       </div>
 
-      <p className="mt-4 text-[11px] text-[MUTED]">
+      <p className="mt-4 text-[11px] text-[#A69C87]">
         Sem banco conectado, isso fica salvo só neste navegador — ver Vercel →
         Storage → Postgres para manter entre sessões e dispositivos.
       </p>

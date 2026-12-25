@@ -130,7 +130,7 @@ export default function PlanoPageClient({ initialPlan, initialUserEmail }: Plano
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="h-8 w-8 animate-spin text-[GOLD]" />
+        <Loader2 className="h-8 w-8 animate-spin text-[#B8860B]" />
       </div>
     );
   }
@@ -138,10 +138,10 @@ export default function PlanoPageClient({ initialPlan, initialUserEmail }: Plano
   return (
     <div className="mx-auto max-w-4xl space-y-10">
       <div>
-        <h1 className="font-display text-3xl tracking-wide text-[FG]">
+        <h1 className="font-display text-3xl tracking-wide text-[#F5F0E4]">
           Plano e Faturamento
         </h1>
-        <p className="mt-2 text-[MUTED]">
+        <p className="mt-2 text-[#A69C87]">
           Gerencie sua assinatura, veja uso de créditos e altere de plano quando quiser.
         </p>
       </div>
@@ -150,38 +150,38 @@ export default function PlanoPageClient({ initialPlan, initialUserEmail }: Plano
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border-2 border-[GOLD]/20 bg-[SURFACE]/60 p-6"
+          className="rounded-2xl border-2 border-[#B8860B]/20 bg-[#12100C]/60 p-6"
         >
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center gap-4">
-              <CreditCard className="h-10 w-10 text-[GOLD]" />
+              <CreditCard className="h-10 w-10 text-[#B8860B]" />
               <div>
-                <p className="text-xs uppercase tracking-[0.1em] text-[GOLD]/80">
+                <p className="text-xs uppercase tracking-[0.1em] text-[#B8860B]/80">
                   Plano atual
                 </p>
-                <p className="font-display text-2xl text-[FG]">{plan.name}</p>
+                <p className="font-display text-2xl text-[#F5F0E4]">{plan.name}</p>
               </div>
             </div>
 
             <div className="flex items-center gap-6 text-sm">
               <div className="text-center">
-                <p className="font-semibold text-[FG]">
+                <p className="font-semibold text-[#F5F0E4]">
                   {balance.creditsRemaining}/{balance.creditsMonthly}
                 </p>
-                <p className="text-[MUTED]">Créditos este mês</p>
+                <p className="text-[#A69C87]">Créditos este mês</p>
               </div>
               <div className="text-center">
-                <p className="font-semibold text-[FG]">
+                <p className="font-semibold text-[#F5F0E4]">
                   {new Date(balance.resetDate).toLocaleDateString("pt-BR")}
                 </p>
-                <p className="text-[MUTED]">Próxima renovação</p>
+                <p className="text-[#A69C87]">Próxima renovação</p>
               </div>
 
               <motion.button
                 onClick={handleManageBilling}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="px-4 py-2 rounded-xl border-2 border-[GOLD]/30 bg-[GOLD]/10 text-[GOLD_DARK] text-sm font-medium hover:border-[GOLD]/50 transition-all"
+                className="px-4 py-2 rounded-xl border-2 border-[#B8860B]/30 bg-[#B8860B]/10 text-[#9A6B08] text-sm font-medium hover:border-[#B8860B]/50 transition-all"
               >
                 Gerenciar no Paddle
                 <ArrowRight className="ml-1.5 h-4 w-4 inline-block" />
@@ -207,28 +207,28 @@ export default function PlanoPageClient({ initialPlan, initialUserEmail }: Plano
               }}
               className={`relative rounded-2xl p-6 transition-all ${
                 isCurrent
-                  ? "border-2 border-[GOLD_DARK] bg-[GOLD]/5 ring-2 ring-[GOLD]/20"
-                  : "border-2 border-[GOLD]/10 bg-[SURFACE]/60 hover:border-[GOLD]/30"
+                  ? "border-2 border-[#9A6B08] bg-[#B8860B]/5 ring-2 ring-[#B8860B]/20"
+                  : "border-2 border-[#B8860B]/10 bg-[#12100C]/60 hover:border-[#B8860B]/30"
               }`}
             >
               {isCurrent && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-gradient-to-r from-[GOLD] to-[GOLD_DARK] text-xs font-semibold text-[INK]">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-gradient-to-r from-[#B8860B] to-[#9A6B08] text-xs font-semibold text-[#0B0A08]">
                   Atual
                 </div>
               )}
 
               <div className="text-center mb-6">
-                <p className="font-display text-xl tracking-wide text-[FG]">
+                <p className="font-display text-xl tracking-wide text-[#F5F0E4]">
                   {p.name}
                 </p>
                 <div className="mt-2 flex items-baseline justify-center gap-1">
-                  <span className="font-display text-4xl font-bold text-[FG]">
+                  <span className="font-display text-4xl font-bold text-[#F5F0E4]">
                     {p.priceMonthly === 0
                       ? "Grátis"
                       : `R$ ${(p.priceMonthly / 100).toFixed(2)}`}
                   </span>
                   {p.priceMonthly > 0 && (
-                    <span className="text-[MUTED]">/mês</span>
+                    <span className="text-[#A69C87]">/mês</span>
                   )}
                 </div>
               </div>
@@ -237,12 +237,12 @@ export default function PlanoPageClient({ initialPlan, initialUserEmail }: Plano
                 {features.map((f, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <span className={`mt-0.5 flex-shrink-0 ${
-                      f.included ? "text-[GREEN]" : "text-[MUTED]/40"
+                      f.included ? "text-[#16A34A]" : "text-[#A69C87]/40"
                     }`}>
                       {f.included ? <Check className="h-5 w-5" /> : <X className="h-5 w-5" />}
                     </span>
                     <span className={`text-sm ${
-                      f.included ? "text-[FG]" : "text-[MUTED]"
+                      f.included ? "text-[#F5F0E4]" : "text-[#A69C87]"
                     }`}>
                       {f.label}
                     </span>
@@ -257,10 +257,10 @@ export default function PlanoPageClient({ initialPlan, initialUserEmail }: Plano
                 whileTap={{ scale: isCurrent ? 1 : 0.98 }}
                 className={`w-full rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                   isCurrent
-                    ? "bg-[SURFACE]/50 border-2 border-[GOLD]/20 text-[MUTED] cursor-not-allowed"
+                    ? "bg-[#12100C]/50 border-2 border-[#B8860B]/20 text-[#A69C87] cursor-not-allowed"
                     : p.priceMonthly === 0
-                      ? "bg-[GOLD]/10 border-2 border-[GOLD]/30 text-[GOLD_DARK] hover:bg-[GOLD]/20"
-                      : "bg-gradient-to-r from-[GOLD] to-[GOLD_DARK] text-[INK] hover:from-[#DCC177] hover:to-[#7A5506] shadow-glow"
+                      ? "bg-[#B8860B]/10 border-2 border-[#B8860B]/30 text-[#9A6B08] hover:bg-[#B8860B]/20"
+                      : "bg-gradient-to-r from-[#B8860B] to-[#9A6B08] text-[#0B0A08] hover:from-[#DCC177] hover:to-[#7A5506] shadow-glow"
                 }`}
               >
                 {upgrading === planId ? (
@@ -284,9 +284,9 @@ export default function PlanoPageClient({ initialPlan, initialUserEmail }: Plano
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border-2 border-[GOLD]/10 bg-[SURFACE]/50 p-6 text-sm text-[MUTED]"
+        className="rounded-2xl border-2 border-[#B8860B]/10 bg-[#12100C]/50 p-6 text-sm text-[#A69C87]"
       >
-        <h3 className="mb-3 font-medium text-[FG]">Detalhes importantes</h3>
+        <h3 className="mb-3 font-medium text-[#F5F0E4]">Detalhes importantes</h3>
         <ul className="space-y-2">
           <li>• Créditos renovam todo dia 1 do mês. Não acumulam.</li>
           <li>• Extração de templates (OpenRouter) é gratuita e não consome créditos.</li>
