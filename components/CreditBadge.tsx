@@ -65,13 +65,13 @@ export default function CreditBadge({ initialBalance }: CreditBadgeProps) {
     <motion.div
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[INK]/80 border-2 border-[GOLD]/20"
+      className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0B0A08]/80 border-2 border-[#B8860B]/20"
     >
       {/* Barra de progresso */}
       <div className="relative hidden sm:block">
-        <div className="h-2 w-24 rounded-full bg-[INK] border-2 border-[GOLD]/10 overflow-hidden">
+        <div className="h-2 w-24 rounded-full bg-[#0B0A08] border-2 border-[#B8860B]/10 overflow-hidden">
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-[GOLD] to-[#DCC177]"
+            className="h-full rounded-full bg-gradient-to-r from-[#B8860B] to-[#DCC177]"
             initial={{ width: 0 }}
             animate={{ width: `${percentage}%` }}
             transition={{ duration: 0.5, ease: "easeOut" }}
@@ -82,7 +82,7 @@ export default function CreditBadge({ initialBalance }: CreditBadgeProps) {
       <div className="flex items-center gap-1.5">
         <CreditCard className={`h-4 w-4`} style={{ color: iconColor }} />
 
-        <span className="text-xs font-medium text-[FG]">
+        <span className="text-xs font-medium text-[#F5F0E4]">
           {balance.creditsRemaining}/{balance.creditsMonthly}
         </span>
 
@@ -90,14 +90,14 @@ export default function CreditBadge({ initialBalance }: CreditBadgeProps) {
           <AlertTriangle className="h-3 w-3 animate-pulse" style={{ color: ORANGE }} />
         )}
 
-        <span className="text-[10px] text-[MUTED] hidden md:block">
+        <span className="text-[10px] text-[#A69C87] hidden md:block">
           {balance.planName}
         </span>
       </div>
 
       <button
         onClick={() => router.push("/configuracao/plano")}
-        className="ml-1 p-1 rounded-lg text-[MUTED] hover:text-[GOLD_DARK] hover:bg-[GOLD]/10 transition-colors"
+        className="ml-1 p-1 rounded-lg text-[#A69C87] hover:text-[#9A6B08] hover:bg-[#B8860B]/10 transition-colors"
         title="Gerenciar plano"
       >
         <ExternalLink className="h-3.5 w-3.5" />

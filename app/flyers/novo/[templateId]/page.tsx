@@ -128,7 +128,7 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
 
   if (template === null) {
     return (
-      <div className="rounded-2xl border-2 border-dashed border-[BORDER] py-16 text-center text-[MUTED]">
+      <div className="rounded-2xl border-2 border-dashed border-[#2A2418] py-16 text-center text-[#A69C87]">
         Template não encontrado.
       </div>
     );
@@ -218,16 +218,16 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_380px]">
       <div>
-        <p className="mb-2 text-xs uppercase tracking-[0.2em] text-[GOLD_DARK]">
+        <p className="mb-2 text-xs uppercase tracking-[0.2em] text-[#9A6B08]">
           {template.nome}
         </p>
-        <h1 className="mb-8 font-display text-4xl tracking-wide text-[FG]">
+        <h1 className="mb-8 font-display text-4xl tracking-wide text-[#F5F0E4]">
           Preencha o evento
         </h1>
 
         {/* Formatos de saída */}
         <div className="mb-6">
-          <label className="mb-2 block text-sm font-medium text-[FG]">
+          <label className="mb-2 block text-sm font-medium text-[#F5F0E4]">
             Formato de saída
           </label>
           <div className="flex flex-wrap gap-2">
@@ -238,8 +238,8 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
                 onClick={() => setFormatoId(f.id)}
                 className={`rounded-full border-2 px-4 py-2 text-xs font-medium transition-colors ${
                   formatoId === f.id
-                    ? "border-[GOLD_DARK]/60 bg-[GOLD]/15 text-[GOLD_DARK]"
-                    : "border-[BORDER] bg-[SURFACE]/60 text-[MUTED] hover:border-[GOLD]/30"
+                    ? "border-[#9A6B08]/60 bg-[#B8860B]/15 text-[#9A6B08]"
+                    : "border-[#2A2418] bg-[#12100C]/60 text-[#A69C87] hover:border-[#B8860B]/30"
                 }`}
               >
                 {f.nome}
@@ -250,7 +250,7 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
 
         {/* Formato de exportação */}
         <div className="mb-6">
-          <label className="mb-2 block text-sm font-medium text-[FG]">
+          <label className="mb-2 block text-sm font-medium text-[#F5F0E4]">
             Formato de exportação
           </label>
           <div className="flex flex-wrap gap-2">
@@ -261,8 +261,8 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
                 onClick={() => setExportFormat(fmt)}
                 className={`rounded-full border-2 px-4 py-2 text-xs font-medium transition-colors ${
                   exportFormat === fmt
-                    ? "border-[GOLD_DARK]/60 bg-[GOLD]/15 text-[GOLD_DARK]"
-                    : "border-[BORDER] bg-[SURFACE]/60 text-[MUTED] hover:border-[GOLD]/30"
+                    ? "border-[#9A6B08]/60 bg-[#B8860B]/15 text-[#9A6B08]"
+                    : "border-[#2A2418] bg-[#12100C]/60 text-[#A69C87] hover:border-[#B8860B]/30"
                 }`}
               >
                 {fmt.toUpperCase()}
@@ -278,13 +278,13 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
               key={v}
               className={v === "FRASE_BIBLICA" || v === "NOME_EVENTO" ? "sm:col-span-2" : ""}
             >
-              <label className="mb-2 block text-sm font-medium text-[FG]">
+              <label className="mb-2 block text-sm font-medium text-[#F5F0E4]">
                 {ROTULOS_VARIAVEIS[v] ?? v}
               </label>
               <input
                 value={valores[v] ?? ""}
                 onChange={(e) => setValores((s) => ({ ...s, [v]: e.target.value }))}
-                className="w-full rounded-xl border-2 border-[BORDER] bg-[SURFACE]/70 px-4 py-3 text-sm text-[FG] outline-none transition-colors focus:border-[#B8860B]/50 placeholder:text-[MUTED]/40"
+                className="w-full rounded-xl border-2 border-[#2A2418] bg-[#12100C]/70 px-4 py-3 text-sm text-[#F5F0E4] outline-none transition-colors focus:border-[#B8860B]/50 placeholder:text-[#A69C87]/40"
               />
             </div>
           ))}
@@ -316,7 +316,7 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
                 )}
                 {opcoes.length > 0 && (
                   <div className="mt-2">
-                    <p className="mb-1.5 text-[11px] text-[MUTED]">
+                    <p className="mb-1.5 text-[11px] text-[#A69C87]">
                       Ou da biblioteca:
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -326,7 +326,7 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
                           type="button"
                           title={a.nome}
                           onClick={() => escolherDaBiblioteca(v, a)}
-                          className="h-9 w-9 overflow-hidden rounded-lg border-2 border-[BORDER]/20 transition-colors hover:border-[GOLD]/60"
+                          className="h-9 w-9 overflow-hidden rounded-lg border-2 border-[#2A2418]/20 transition-colors hover:border-[#B8860B]/60"
                         >
                           <img src={assetSrc(a)} alt={a.nome} className="h-full w-full object-cover" />
                         </button>
@@ -346,7 +346,7 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
           onClick={gerar}
           whileHover={{ scale: podeGerar ? 1.01 : 1 }}
           whileTap={{ scale: podeGerar ? 0.98 : 1 }}
-          className="inline-flex items-center gap-2 rounded-full bg-[GOLD] px-6 py-3 text-sm font-bold text-[INK] shadow-[0_0_20px_rgba(184,134,11,0.2)] disabled:cursor-not-allowed disabled:opacity-30 hover:bg-[#DCC177] transition-all"
+          className="inline-flex items-center gap-2 rounded-full bg-[#B8860B] px-6 py-3 text-sm font-bold text-[#0B0A08] shadow-[0_0_20px_rgba(184,134,11,0.2)] disabled:cursor-not-allowed disabled:opacity-30 hover:bg-[#DCC177] transition-all"
         >
           {status === "gerando" ? (
             <>
@@ -360,16 +360,16 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
         </motion.button>
 
         {brandDna && (
-          <p className="mt-3 text-xs text-[MUTED]">
+          <p className="mt-3 text-xs text-[#A69C87]">
             Brand DNA de{" "}
-            <span className="text-[GOLD_DARK]">{brandDna.name}</span>{" "}
+            <span className="text-[#9A6B08]">{brandDna.name}</span>{" "}
             aplicado a esta geração.
           </p>
         )}
 
         {textLayers && textLayers.length > 0 && (
-          <p className="mt-2 text-xs text-[GREEN]/80 flex items-center gap-1">
-            <span className="rounded bg-[GREEN]/20 px-1.5 py-0.5 text-[10px]">
+          <p className="mt-2 text-xs text-[#16A34A]/80 flex items-center gap-1">
+            <span className="rounded bg-[#16A34A]/20 px-1.5 py-0.5 text-[10px]">
               Text Layer
             </span>
             {textLayers.length} camada{textLayers.length > 1 ? "s" : ""} de texto{" "}
@@ -385,7 +385,7 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="mt-4 flex items-start gap-2 rounded-xl border-2 border-[BORDER]/20 bg-[GOLD]/5 p-3 text-xs text-[#DCC177]"
+              className="mt-4 flex items-start gap-2 rounded-xl border-2 border-[#2A2418]/20 bg-[#B8860B]/5 p-3 text-xs text-[#DCC177]"
             >
               <AlertTriangle size={14} className="mt-0.5 shrink-0" />
               <span>{erro}</span>
@@ -393,11 +393,11 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
           )}
         </AnimatePresence>
 
-        <details className="mt-8 text-xs text-[MUTED]">
-          <summary className="cursor-pointer text-[MUTED]">
+        <details className="mt-8 text-xs text-[#A69C87]">
+          <summary className="cursor-pointer text-[#A69C87]">
             Ver prompt final que será enviado
           </summary>
-          <p className="mt-2 whitespace-pre-wrap rounded-xl border-2 border-[BORDER]/10 bg-[SURFACE]/50 p-4 leading-relaxed">
+          <p className="mt-2 whitespace-pre-wrap rounded-xl border-2 border-[#2A2418]/10 bg-[#12100C]/50 p-4 leading-relaxed">
             {promptComFormato}
           </p>
         </details>
@@ -406,13 +406,13 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
       {/* Preview sidebar */}
       <div className="lg:sticky lg:top-24 lg:self-start">
         <div
-          className="relative overflow-hidden rounded-2xl border-2 border-[GOLD]/12 bg-[SURFACE]/60"
+          className="relative overflow-hidden rounded-2xl border-2 border-[#B8860B]/12 bg-[#12100C]/60"
           style={{ aspectRatio: `${formato.larguraPx} / ${formato.alturaPx}` }}
         >
           {status === "gerando" && (
-            <div className="absolute inset-0 overflow-hidden bg-gradient-to-b from-[GOLD]/6 to-transparent">
+            <div className="absolute inset-0 overflow-hidden bg-gradient-to-b from-[#B8860B]/6 to-transparent">
               <motion.div
-                className="absolute inset-x-0 h-1/3 bg-gradient-to-b from-transparent via-[GOLD]/15 to-transparent"
+                className="absolute inset-x-0 h-1/3 bg-gradient-to-b from-transparent via-[#B8860B]/15 to-transparent"
                 animate={{ y: ["-100%", "300%"] }}
                 transition={{ duration: 1.8, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }}
               />
@@ -426,8 +426,8 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
               className="h-full w-full object-cover"
             />
           ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-[MUTED]">
-              <Sparkles size={20} className="text-[GOLD]/40" />
+            <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-[#A69C87]">
+              <Sparkles size={20} className="text-[#B8860B]/40" />
               <p className="text-xs">O preview do flyer aparece aqui</p>
             </div>
           )}
@@ -440,13 +440,13 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
               <a
                 href={`data:${resultado.mimeType};base64,${resultado.base64}`}
                 download={`flyer.${exportFormat}`}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[GOLD]/25 bg-[GOLD]/10 px-4 py-2.5 text-sm font-medium text-[GOLD_DARK]"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#B8860B]/25 bg-[#B8860B]/10 px-4 py-2.5 text-sm font-medium text-[#9A6B08]"
               >
                 <Download size={15} /> Baixar
               </a>
               <button
                 onClick={gerar}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[BORDER] px-4 py-2.5 text-sm text-[FG]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#2A2418] px-4 py-2.5 text-sm text-[#F5F0E4]"
               >
                 <RefreshCcw size={15} /> Gerar de novo
               </button>
@@ -457,22 +457,22 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
               <div
                 className={`rounded-xl border-2 p-4 flex items-center gap-3 ${
                   colorValidation.passed
-                    ? "border-[GREEN]/30 bg-[GREEN]/5"
-                    : "border-[ORANGE]/30 bg-[ORANGE]/5"
+                    ? "border-[#16A34A]/30 bg-[#16A34A]/5"
+                    : "border-[#EA580C]/30 bg-[#EA580C]/5"
                 }`}
               >
                 {colorValidation.passed ? (
-                  <CircleCheck className="text-[GREEN]" size={20} />
+                  <CircleCheck className="text-[#16A34A]" size={20} />
                 ) : (
-                  <AlertCircle className="text-[ORANGE]" size={20} />
+                  <AlertCircle className="text-[#EA580C]" size={20} />
                 )}
                 <div>
-                  <p className="text-xs font-medium text-[FG]">
+                  <p className="text-xs font-medium text-[#F5F0E4]">
                     {colorValidation.passed
                       ? "Cores alinhadas à marca"
                       : "Atenção: cores fora da paleta"}
                   </p>
-                  <p className="text-[11px] text-[MUTED]">
+                  <p className="text-[11px] text-[#A69C87]">
                     Delta E: {colorValidation.deltaE.toFixed(1)} (limiar: 15)
                   </p>
                 </div>
@@ -480,9 +480,9 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
             )}
 
             {/* Avaliação */}
-            <div className="rounded-xl border-2 border-[BORDER]/10 bg-[SURFACE]/50 p-4">
+            <div className="rounded-xl border-2 border-[#2A2418]/10 bg-[#12100C]/50 p-4">
               <div className="mb-3 flex items-center justify-between">
-                <p className="text-xs font-medium text-[MUTED]">
+                <p className="text-xs font-medium text-[#A69C87]">
                   Representa nossa igreja?
                 </p>
                 <span
@@ -505,8 +505,8 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
                       size={20}
                       className={
                         avaliacao !== null && n <= avaliacao
-                          ? "fill-[GOLD] text-[GOLD]"
-                          : "text-[MUTED]/40"
+                          ? "fill-[#B8860B] text-[#B8860B]"
+                          : "text-[#A69C87]/40"
                       }
                     />
                   </button>
@@ -517,7 +517,7 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
                 <button
                   type="button"
                   onClick={() => marcarStatus("aprovado")}
-                  className="inline-flex items-center gap-1.5 rounded-full border-2 border-[GREEN]/30 bg-[GREEN]/10 px-3 py-1.5 text-xs font-medium text-[GREEN]"
+                  className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#16A34A]/30 bg-[#16A34A]/10 px-3 py-1.5 text-xs font-medium text-[#16A34A]"
                 >
                   <Check size={13} /> Aprovar
                 </button>
@@ -531,7 +531,7 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
                 <button
                   type="button"
                   onClick={() => marcarStatus("publicado")}
-                  className="inline-flex items-center gap-1.5 rounded-full border-2 border-[BLUE]/30 bg-[BLUE]/10 px-3 py-1.5 text-xs font-medium text-[BLUE]"
+                  className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#0891B2]/30 bg-[#0891B2]/10 px-3 py-1.5 text-xs font-medium text-[#0891B2]"
                 >
                   <Send size={13} /> Publicado
                 </button>
@@ -549,7 +549,7 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
                       value={motivoRejeicao}
                       onChange={(e) => setMotivoRejeicao(e.target.value)}
                       placeholder="Motivo (opcional): texto errado, cores, foto..."
-                      className="flex-1 rounded-lg border-2 border-[BORDER]/15 bg-[SURFACE]/70 px-3 py-2 text-xs text-[FG] outline-none focus:border-[#B8860B]/50"
+                      className="flex-1 rounded-lg border-2 border-[#2A2418]/15 bg-[#12100C]/70 px-3 py-2 text-xs text-[#F5F0E4] outline-none focus:border-[#B8860B]/50"
                     />
                     <button
                       type="button"
@@ -565,7 +565,7 @@ export default function NovoFlyerPage({ params }: { params: { templateId: string
                 )}
               </AnimatePresence>
 
-              <p className="mt-3 text-[11px] text-[MUTED]">
+              <p className="mt-3 text-[11px] text-[#A69C87]">
                 Sem banco conectado, isso fica salvo só nesta tela — ver
                 Vercel → Storage → Postgres para manter histórico entre sessões.
               </p>

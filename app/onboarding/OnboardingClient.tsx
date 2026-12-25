@@ -194,10 +194,10 @@ export default function OnboardingClient({ initialUserEmail }: OnboardingClientP
   return (
     <div className="mx-auto max-w-2xl py-12 px-4">
       <div className="mb-10 text-center">
-        <h1 className="font-display text-3xl tracking-wide text-[FG]">
+        <h1 className="font-display text-3xl tracking-wide text-[#F5F0E4]">
           Bem-vindo ao Flyer Church
         </h1>
-        <p className="mt-2 text-[MUTED]">
+        <p className="mt-2 text-[#A69C87]">
           Vamos configurar sua igreja em 3 passos rápidos
         </p>
       </div>
@@ -262,62 +262,62 @@ export default function OnboardingClient({ initialUserEmail }: OnboardingClientP
             transition={{ duration: 0.2 }}
             className="space-y-6"
           >
-            <h2 className="font-display text-xl text-[FG]">
+            <h2 className="font-display text-xl text-[#F5F0E4]">
               1. Dados da igreja
             </h2>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-[FG]">
+              <label className="mb-2 block text-sm font-medium text-[#F5F0E4]">
                 Nome da igreja
               </label>
               <input
                 value={orgData.name}
                 onChange={(e) => setOrgData((s) => ({ ...s, name: e.target.value }))}
                 placeholder="Ex: Igreja Batista Central"
-                className="w-full rounded-xl border-2 border-[BORDER] bg-[SURFACE]/70 px-4 py-3 text-sm text-[FG] outline-none transition-colors placeholder:text-[MUTED]/60 focus:border-[#B8860B]/50"
+                className="w-full rounded-xl border-2 border-[#2A2418] bg-[#12100C]/70 px-4 py-3 text-sm text-[#F5F0E4] outline-none transition-colors placeholder:text-[#A69C87]/60 focus:border-[#B8860B]/50"
                 required
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-[FG]">
+              <label className="mb-2 block text-sm font-medium text-[#F5F0E4]">
                 Slug (URL personalizada)
               </label>
               <div className="flex items-center gap-2">
-                <span className="text-[MUTED]">flyerforge.app/</span>
+                <span className="text-[#A69C87]">flyerforge.app/</span>
                 <input
                   value={orgData.slug}
                   onChange={(e) => setOrgData((s) => ({ ...s, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") }))}
                   placeholder="igreja-central"
-                  className="flex-1 rounded-xl border-2 border-[BORDER] bg-[SURFACE]/70 px-4 py-3 text-sm text-[FG] outline-none transition-colors placeholder:text-[MUTED]/60 focus:border-[#B8860B]/50"
+                  className="flex-1 rounded-xl border-2 border-[#2A2418] bg-[#12100C]/70 px-4 py-3 text-sm text-[#F5F0E4] outline-none transition-colors placeholder:text-[#A69C87]/60 focus:border-[#B8860B]/50"
                   required
                 />
               </div>
-              <p className="mt-1 text-xs text-[MUTED]">
+              <p className="mt-1 text-xs text-[#A69C87]">
                 Apenas letras minúsculas, números e hífens
               </p>
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-[FG]">
+              <label className="mb-2 block text-sm font-medium text-[#F5F0E4]">
                 Denominação (opcional)
               </label>
               <input
                 value={orgData.denomination}
                 onChange={(e) => setOrgData((s) => ({ ...s, denomination: e.target.value }))}
                 placeholder="Ex: Batista, Presbiteriana, Assembleia de Deus"
-                className="w-full rounded-xl border-2 border-[BORDER] bg-[SURFACE]/70 px-4 py-3 text-sm text-[FG] outline-none transition-colors placeholder:text-[MUTED]/60 focus:border-[#B8860B]/50"
+                className="w-full rounded-xl border-2 border-[#2A2418] bg-[#12100C]/70 px-4 py-3 text-sm text-[#F5F0E4] outline-none transition-colors placeholder:text-[#A69C87]/60 focus:border-[#B8860B]/50"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-[FG]">
+              <label className="mb-2 block text-sm font-medium text-[#F5F0E4]">
                 Tamanho da equipe de mídia
               </label>
               <select
                 value={orgData.teamSize}
                 onChange={(e) => setOrgData((s) => ({ ...s, teamSize: e.target.value }))}
-                className="w-full rounded-xl border-2 border-[BORDER] bg-[SURFACE]/70 px-4 py-3 text-sm text-[FG] outline-none transition-colors focus:border-[#B8860B]/50"
+                className="w-full rounded-xl border-2 border-[#2A2418] bg-[#12100C]/70 px-4 py-3 text-sm text-[#F5F0E4] outline-none transition-colors focus:border-[#B8860B]/50"
               >
                 <option value="1-5">1 a 5 pessoas</option>
                 <option value="6-15">6 a 15 pessoas</option>
@@ -331,7 +331,7 @@ export default function OnboardingClient({ initialUserEmail }: OnboardingClientP
               disabled={!canProceedStep1 || loading}
               whileHover={{ scale: canProceedStep1 ? 1.01 : 1 }}
               whileTap={{ scale: canProceedStep1 ? 0.98 : 1 }}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[GOLD] px-6 py-3 text-sm font-bold text-[INK] shadow-[0_0_20px_rgba(184,134,11,0.2)] disabled:cursor-not-allowed disabled:opacity-40 hover:bg-[#DCC177] transition-all"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#B8860B] px-6 py-3 text-sm font-bold text-[#0B0A08] shadow-[0_0_20px_rgba(184,134,11,0.2)] disabled:cursor-not-allowed disabled:opacity-40 hover:bg-[#DCC177] transition-all"
             >
               {loading ? (
                 <>
@@ -359,10 +359,10 @@ export default function OnboardingClient({ initialUserEmail }: OnboardingClientP
             transition={{ duration: 0.2 }}
             className="space-y-6"
           >
-            <h2 className="font-display text-xl text-[FG]">
+            <h2 className="font-display text-xl text-[#F5F0E4]">
               2. Primeiro template
             </h2>
-            <p className="text-[MUTED]">
+            <p className="text-[#A69C87]">
               Envie um flyer de referência. Extrairemos a identidade visual automaticamente.
             </p>
 
@@ -377,25 +377,25 @@ export default function OnboardingClient({ initialUserEmail }: OnboardingClientP
 
               <div className="flex flex-col gap-4">
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-[FG]">
+                  <label className="mb-2 block text-sm font-medium text-[#F5F0E4]">
                     Nome do template
                   </label>
                   <input
                     value={templateData.nome}
                     onChange={(e) => setTemplateData((s) => ({ ...s, nome: e.target.value }))}
                     placeholder="Ex: Culto de Domingo — Matriz"
-                    className="w-full rounded-xl border-2 border-[BORDER] bg-[SURFACE]/70 px-4 py-3 text-sm text-[FG] outline-none transition-colors placeholder:text-[MUTED]/60 focus:border-[#B8860B]/50"
+                    className="w-full rounded-xl border-2 border-[#2A2418] bg-[#12100C]/70 px-4 py-3 text-sm text-[#F5F0E4] outline-none transition-colors placeholder:text-[#A69C87]/60 focus:border-[#B8860B]/50"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-[FG]">
+                  <label className="mb-2 block text-sm font-medium text-[#F5F0E4]">
                     Categoria do evento
                   </label>
                   <select
                     value={templateData.categoria}
                     onChange={(e) => setTemplateData((s) => ({ ...s, categoria: e.target.value as CategoriaEvento | "" }))}
-                    className="w-full rounded-xl border-2 border-[BORDER] bg-[SURFACE]/70 px-3 py-2.5 text-sm text-[FG] outline-none transition-colors focus:border-[#B8860B]/50"
+                    className="w-full rounded-xl border-2 border-[#2A2418] bg-[#12100C]/70 px-3 py-2.5 text-sm text-[#F5F0E4] outline-none transition-colors focus:border-[#B8860B]/50"
                   >
                     <option value="">Sem categoria</option>
                     {CATEGORIAS_EVENTO.map((c) => (
@@ -414,7 +414,7 @@ export default function OnboardingClient({ initialUserEmail }: OnboardingClientP
                 onClick={goBack}
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[BORDER] bg-[SURFACE] px-4 py-3 text-sm font-medium text-[MUTED] hover:border-[#B8860B] hover:text-[GOLD_DARK] transition-all"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#2A2418] bg-[#12100C] px-4 py-3 text-sm font-medium text-[#A69C87] hover:border-[#B8860B] hover:text-[#9A6B08] transition-all"
               >
                 <ArrowLeft className="h-5 w-5" />
                 Voltar
@@ -425,7 +425,7 @@ export default function OnboardingClient({ initialUserEmail }: OnboardingClientP
                 disabled={!canProceedStep2 || loading}
                 whileHover={{ scale: canProceedStep2 ? 1.01 : 1 }}
                 whileTap={{ scale: canProceedStep2 ? 0.98 : 1 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[GOLD] px-6 py-3 text-sm font-bold text-[INK] shadow-[0_0_20px_rgba(184,134,11,0.2)] disabled:cursor-not-allowed disabled:opacity-40 hover:bg-[#DCC177] transition-all"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#B8860B] px-6 py-3 text-sm font-bold text-[#0B0A08] shadow-[0_0_20px_rgba(184,134,11,0.2)] disabled:cursor-not-allowed disabled:opacity-40 hover:bg-[#DCC177] transition-all"
               >
                 {loading ? (
                   <>
@@ -454,10 +454,10 @@ export default function OnboardingClient({ initialUserEmail }: OnboardingClientP
             transition={{ duration: 0.2 }}
             className="space-y-6"
           >
-            <h2 className="font-display text-xl text-[FG]">
+            <h2 className="font-display text-xl text-[#F5F0E4]">
               3. Convidar equipe (opcional)
             </h2>
-            <p className="text-[MUTED]">
+            <p className="text-[#A69C87]">
               Adicione membros da equipe de mídia. Eles receberão um email para acessar o Flyer Church.
             </p>
 
@@ -469,13 +469,13 @@ export default function OnboardingClient({ initialUserEmail }: OnboardingClientP
                     onChange={(e) => updateEmail(index, e.target.value)}
                     placeholder={index === 0 ? "seu@email.com" : "outro@email.com"}
                     type="email"
-                    className="flex-1 rounded-xl border-2 border-[BORDER] bg-[SURFACE]/70 px-4 py-3 text-sm text-[FG] outline-none transition-colors placeholder:text-[MUTED]/60 focus:border-[#B8860B]/50"
+                    className="flex-1 rounded-xl border-2 border-[#2A2418] bg-[#12100C]/70 px-4 py-3 text-sm text-[#F5F0E4] outline-none transition-colors placeholder:text-[#A69C87]/60 focus:border-[#B8860B]/50"
                   />
                   {inviteData.emails.length > 1 && (
                     <button
                       type="button"
                       onClick={() => removeEmail(index)}
-                      className="p-2 rounded-lg text-[MUTED] hover:text-[#DC2626] hover:bg-[#DC2626]/10 transition-colors"
+                      className="p-2 rounded-lg text-[#A69C87] hover:text-[#DC2626] hover:bg-[#DC2626]/10 transition-colors"
                       title="Remover"
                     >
                       <X className="h-5 w-5" />
@@ -488,14 +488,14 @@ export default function OnboardingClient({ initialUserEmail }: OnboardingClientP
                 <button
                   type="button"
                   onClick={addEmail}
-                  className="w-full py-2 text-sm text-[MUTED] hover:text-[#B8860B]"
+                  className="w-full py-2 text-sm text-[#A69C87] hover:text-[#B8860B]"
                 >
                   + Adicionar outro membro
                 </button>
               )}
             </div>
 
-            <p className="text-xs text-[MUTED]">
+            <p className="text-xs text-[#A69C87]">
               Role padrão: Designer (pode criar/editar templates e flyers)
             </p>
 
@@ -505,7 +505,7 @@ export default function OnboardingClient({ initialUserEmail }: OnboardingClientP
                 onClick={goBack}
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[BORDER] bg-[SURFACE] px-4 py-3 text-sm font-medium text-[MUTED] hover:border-[#B8860B] hover:text-[GOLD_DARK] transition-all"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#2A2418] bg-[#12100C] px-4 py-3 text-sm font-medium text-[#A69C87] hover:border-[#B8860B] hover:text-[#9A6B08] transition-all"
               >
                 <ArrowLeft className="h-5 w-5" />
                 Voltar
@@ -516,7 +516,7 @@ export default function OnboardingClient({ initialUserEmail }: OnboardingClientP
                 disabled={loading}
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[GOLD] px-6 py-3 text-sm font-bold text-[INK] shadow-[0_0_20px_rgba(184,134,11,0.2)] disabled:cursor-not-allowed disabled:opacity-40 hover:bg-[#DCC177] transition-all"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#B8860B] px-6 py-3 text-sm font-bold text-[#0B0A08] shadow-[0_0_20px_rgba(184,134,11,0.2)] disabled:cursor-not-allowed disabled:opacity-40 hover:bg-[#DCC177] transition-all"
               >
                 {loading ? (
                   <>
@@ -532,7 +532,7 @@ export default function OnboardingClient({ initialUserEmail }: OnboardingClientP
               </motion.button>
             </div>
 
-            <p className="text-center text-xs text-[MUTED]">
+            <p className="text-center text-xs text-[#A69C87]">
               Pode pular e convidar depois em <span className="underline">Configurações → Equipe</span>
             </p>
           </motion.form>
