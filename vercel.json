@@ -3,7 +3,9 @@
   "devCommand": "npm run dev",
   "installCommand": "npm install",
   "framework": "nextjs",
-  "regions": ["gru1"],
+  "regions": [
+    "gru1"
+  ],
   "functions": {
     "app/api/**/*.ts": {
       "maxDuration": 60
@@ -46,8 +48,5 @@
       "source": "/health",
       "destination": "/api/health"
     }
-  ],
-  "env": {
-    "NEXT_PUBLIC_SITE_URL": "@next-public-site-url"
-  }
+  ]
 }

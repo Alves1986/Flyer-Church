@@ -34,7 +34,7 @@ function CampoLista({ label, valor, onChange, rows = 2, placeholder = "Um item p
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium text-[MUTED]">
+      <label className="mb-1.5 block text-xs font-medium text-[#A69C87]">
         {label}
       </label>
       <textarea
@@ -42,7 +42,7 @@ function CampoLista({ label, valor, onChange, rows = 2, placeholder = "Um item p
         onChange={(e) => onChange(e.target.value.split("\n").map((l) => l.trim()).filter(Boolean))}
         rows={rows}
         placeholder={placeholder}
-        className="w-full rounded-xl border-2 border-[BORDER] bg-[SURFACE]/70 px-4 py-2.5 text-sm leading-relaxed text-[FG] outline-none transition-colors placeholder:text-[MUTED]/40 focus:border-[#B8860B]/50"
+        className="w-full rounded-xl border-2 border-[#2A2418] bg-[#12100C]/70 px-4 py-2.5 text-sm leading-relaxed text-[#F5F0E4] outline-none transition-colors placeholder:text-[#A69C87]/40 focus:border-[#B8860B]/50"
       />
     </div>
   );
@@ -56,14 +56,14 @@ function CampoTexto({ label, valor, onChange, placeholder }: {
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium text-[MUTED]">
+      <label className="mb-1.5 block text-xs font-medium text-[#A69C87]">
         {label}
       </label>
       <input
         value={valor}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-xl border-2 border-[BORDER] bg-[SURFACE]/70 px-4 py-3 text-sm text-[FG] outline-none transition-colors placeholder:text-[MUTED]/60 focus:border-[#B8860B]/50"
+        className="w-full rounded-xl border-2 border-[#2A2418] bg-[#12100C]/70 px-4 py-3 text-sm text-[#F5F0E4] outline-none transition-colors placeholder:text-[#A69C87]/60 focus:border-[#B8860B]/50"
       />
     </div>
   );
@@ -92,38 +92,38 @@ function OverrideSection({
   const displayOverride = Array.isArray(overrideValue) ? overrideValue.join(", ") : overrideValue || "";
 
   return (
-    <div className="rounded-xl border-2 border-[BORDER]/10 bg-[SURFACE]/40 overflow-hidden">
+    <div className="rounded-xl border-2 border-[#2A2418]/10 bg-[#12100C]/40 overflow-hidden">
       <button
         type="button"
         onClick={() => setExpanded(!expanded)}
-        className="w-full flex items-center justify-between p-4 hover:bg-[GOLD]/5 transition-colors"
+        className="w-full flex items-center justify-between p-4 hover:bg-[#B8860B]/5 transition-colors"
       >
         <div className="flex items-center gap-3">
-          <span className="font-medium text-[FG]">{label}</span>
+          <span className="font-medium text-[#F5F0E4]">{label}</span>
           {hasOverride && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[GREEN_SOFT] px-2 py-0.5 text-[10px] font-medium text-[GREEN] border-2 border-[GREEN]/20">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[rgba(22,163,74,0.1)] px-2 py-0.5 text-[10px] font-medium text-[#16A34A] border-2 border-[#16A34A]/20">
               <Zap className="h-2.5 w-2.5" /> Override ativo
             </span>
           )}
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-[MUTED] flex-shrink-0">
+          <span className="text-xs text-[#A69C87] flex-shrink-0">
             Base: {displayBase || "—"}
           </span>
           {hasOverride && (
             <button
               type="button"
               onClick={(e) => { e.stopPropagation(); onClearOverride(); }}
-              className="p-1.5 rounded-lg text-[MUTED] hover:text-[#DC2626] hover:bg-[#DC2626]/10 transition-colors"
+              className="p-1.5 rounded-lg text-[#A69C87] hover:text-[#DC2626] hover:bg-[#DC2626]/10 transition-colors"
               title="Remover override (usar valor global)"
             >
               <AlertCircle className="h-4 w-4" />
             </button>
           )}
           {expanded ? (
-            <ChevronUp className="h-4 w-4 text-[MUTED]" />
+            <ChevronUp className="h-4 w-4 text-[#A69C87]" />
           ) : (
-            <ChevronDown className="h-4 w-4 text-[MUTED]" />
+            <ChevronDown className="h-4 w-4 text-[#A69C87]" />
           )}
         </div>
       </button>
@@ -134,22 +134,22 @@ function OverrideSection({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="border-t-2 border-[BORDER]/10 p-4 space-y-4"
+            className="border-t-2 border-[#2A2418]/10 p-4 space-y-4"
           >
             <div className="flex items-center gap-3 text-sm">
-              <span className="px-2 py-1 rounded bg-[SURFACE]/70 border-2 border-[BORDER]/10 text-[MUTED] font-mono text-[11px]">
+              <span className="px-2 py-1 rounded bg-[#12100C]/70 border-2 border-[#2A2418]/10 text-[#A69C87] font-mono text-[11px]">
                 Global
               </span>
-              <span className="text-[MUTED]">
+              <span className="text-[#A69C87]">
                 {displayBase || "não definido"}
               </span>
               {hasOverride && (
                 <>
-                  <span className="text-[GOLD]">→</span>
-                  <span className="px-2 py-1 rounded bg-[GREEN_SOFT] border-2 border-[GREEN]/20 text-[GREEN] font-mono text-[11px]">
+                  <span className="text-[#B8860B]">→</span>
+                  <span className="px-2 py-1 rounded bg-[rgba(22,163,74,0.1)] border-2 border-[#16A34A]/20 text-[#16A34A] font-mono text-[11px]">
                     Override
                   </span>
-                  <span className="text-[FG]">{displayOverride}</span>
+                  <span className="text-[#F5F0E4]">{displayOverride}</span>
                 </>
               )}
             </div>
@@ -234,10 +234,10 @@ export default function EventOverrides({ brandDna, onChange, readOnly }: {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-display text-xl tracking-wide text-[FG]">
+          <h3 className="font-display text-xl tracking-wide text-[#F5F0E4]">
             Overrides por categoria de evento
           </h3>
-          <p className="mt-1 text-sm text-[MUTED]">
+          <p className="mt-1 text-sm text-[#A69C87]">
             Defina variações da identidade global para cada tipo de evento.
             Campos vazios herdam do global. Override parcial faz merge profundo.
           </p>
@@ -247,7 +247,7 @@ export default function EventOverrides({ brandDna, onChange, readOnly }: {
           onClick={handleSave}
           whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.98 }}
-          className="inline-flex items-center gap-2 rounded-full bg-[GOLD] px-5 py-2.5 text-sm font-bold text-[INK] shadow-[0_0_20px_rgba(184,134,11,0.2)] disabled:cursor-not-allowed disabled:opacity-30 hover:bg-[#DCC177] transition-all"
+          className="inline-flex items-center gap-2 rounded-full bg-[#B8860B] px-5 py-2.5 text-sm font-bold text-[#0B0A08] shadow-[0_0_20px_rgba(184,134,11,0.2)] disabled:cursor-not-allowed disabled:opacity-30 hover:bg-[#DCC177] transition-all"
         >
           <Check className="h-4 w-4" /> Salvar overrides
         </motion.button>
@@ -262,8 +262,8 @@ export default function EventOverrides({ brandDna, onChange, readOnly }: {
             transition={{ delay: 0.05 * CATEGORIAS_EVENTO.indexOf(cat) }}
             className={`relative rounded-2xl border-2 transition-all ${
               activeCategory === cat.id
-                ? "border-[GOLD_DARK]/50 bg-[GOLD]/5 ring-2 ring-[GOLD]/20"
-                : "border-[BORDER]/10 bg-[SURFACE]/40 hover:border-[GOLD]/30"
+                ? "border-[#9A6B08]/50 bg-[#B8860B]/5 ring-2 ring-[#B8860B]/20"
+                : "border-[#2A2418]/10 bg-[#12100C]/40 hover:border-[#B8860B]/30"
             }`}
           >
             <button
@@ -274,19 +274,19 @@ export default function EventOverrides({ brandDna, onChange, readOnly }: {
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
-                  <p className="font-display text-lg text-[FG]">{cat.label}</p>
-                  <p className="text-xs text-[MUTED] mt-0.5">{cat.descricao}</p>
+                  <p className="font-display text-lg text-[#F5F0E4]">{cat.label}</p>
+                  <p className="text-xs text-[#A69C87] mt-0.5">{cat.descricao}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   {hasOverride(cat.id) && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[GREEN_SOFT] px-2 py-0.5 text-[10px] font-medium text-[GREEN] border-2 border-[GREEN]/20">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[rgba(22,163,74,0.1)] px-2 py-0.5 text-[10px] font-medium text-[#16A34A] border-2 border-[#16A34A]/20">
                       <Zap className="h-2.5 w-2.5" /> Ativo
                     </span>
                   )}
                   {activeCategory === cat.id ? (
-                    <ChevronUp className="h-5 w-5 text-[GOLD]" />
+                    <ChevronUp className="h-5 w-5 text-[#B8860B]" />
                   ) : (
-                    <ChevronDown className="h-5 w-5 text-[MUTED]" />
+                    <ChevronDown className="h-5 w-5 text-[#A69C87]" />
                   )}
                 </div>
               </div>
@@ -298,7 +298,7 @@ export default function EventOverrides({ brandDna, onChange, readOnly }: {
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
-                  className="border-t-2 border-[BORDER]/10 p-4 space-y-4 max-h-[500px] overflow-y-auto"
+                  className="border-t-2 border-[#2A2418]/10 p-4 space-y-4 max-h-[500px] overflow-y-auto"
                 >
                   <OverrideSection
                     label="Paleta primária"
@@ -473,10 +473,10 @@ export default function EventOverrides({ brandDna, onChange, readOnly }: {
                   </OverrideSection>
 
                   {!hasOverride(cat.id) && (
-                    <div className="text-center py-4 text-sm text-[MUTED]">
+                    <div className="text-center py-4 text-sm text-[#A69C87]">
                       <p>
                         Nenhum override configurado para{" "}
-                        <strong className="text-[FG]">{cat.label}</strong>.
+                        <strong className="text-[#F5F0E4]">{cat.label}</strong>.
                       </p>
                       <p className="mt-1">
                         Preencha qualquer campo acima para criar o override.
@@ -491,40 +491,40 @@ export default function EventOverrides({ brandDna, onChange, readOnly }: {
       </div>
 
       {activeCategory && (
-        <div className="rounded-2xl border-2 border-[GOLD]/20 bg-[GOLD]/5 p-4">
-          <h4 className="font-medium text-[FG] mb-3">
+        <div className="rounded-2xl border-2 border-[#B8860B]/20 bg-[#B8860B]/5 p-4">
+          <h4 className="font-medium text-[#F5F0E4] mb-3">
             Preview comparativo: {labelCategoriaEvento(activeCategory)}
           </h4>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-xl border-2 border-[GOLD]/10 bg-[SURFACE]/60 p-4">
-              <p className="text-xs uppercase tracking-[0.1em] text-[GOLD_DARK]/80 mb-2">
+            <div className="rounded-xl border-2 border-[#B8860B]/10 bg-[#12100C]/60 p-4">
+              <p className="text-xs uppercase tracking-[0.1em] text-[#9A6B08]/80 mb-2">
                 Global (base)
               </p>
               <div className="space-y-2 text-sm">
                 <p>
-                  <span className="font-medium text-[MUTED]">Primária:</span>{" "}
-                  <span className="text-[FG]">{brandDna.palette.primary[0] || "não definida"}</span>
+                  <span className="font-medium text-[#A69C87]">Primária:</span>{" "}
+                  <span className="text-[#F5F0E4]">{brandDna.palette.primary[0] || "não definida"}</span>
                 </p>
                 <p>
-                  <span className="font-medium text-[MUTED]">Secundária:</span>{" "}
-                  <span className="text-[FG]">{brandDna.palette.secondary[0] || "não definida"}</span>
+                  <span className="font-medium text-[#A69C87]">Secundária:</span>{" "}
+                  <span className="text-[#F5F0E4]">{brandDna.palette.secondary[0] || "não definida"}</span>
                 </p>
                 <p>
-                  <span className="font-medium text-[MUTED]">Fonte título:</span>{" "}
-                  <span className="text-[FG]">{brandDna.typography.headline || "não definida"}</span>
+                  <span className="font-medium text-[#A69C87]">Fonte título:</span>{" "}
+                  <span className="text-[#F5F0E4]">{brandDna.typography.headline || "não definida"}</span>
                 </p>
                 <p>
-                  <span className="font-medium text-[MUTED]">Fonte corpo:</span>{" "}
-                  <span className="text-[FG]">{brandDna.typography.body || "não definida"}</span>
+                  <span className="font-medium text-[#A69C87]">Fonte corpo:</span>{" "}
+                  <span className="text-[#F5F0E4]">{brandDna.typography.body || "não definida"}</span>
                 </p>
                 <p>
-                  <span className="font-medium text-[MUTED]">Mood:</span>{" "}
-                  <span className="text-[FG]">{brandDna.imagery.mood.join(", ") || "não definido"}</span>
+                  <span className="font-medium text-[#A69C87]">Mood:</span>{" "}
+                  <span className="text-[#F5F0E4]">{brandDna.imagery.mood.join(", ") || "não definido"}</span>
                 </p>
               </div>
             </div>
-            <div className="rounded-xl border-2 border-[GREEN]/20 bg-[GREEN_SOFT] p-4">
-              <p className="text-xs uppercase tracking-[0.1em] text-[GREEN]/80 mb-2">
+            <div className="rounded-xl border-2 border-[#16A34A]/20 bg-[rgba(22,163,74,0.1)] p-4">
+              <p className="text-xs uppercase tracking-[0.1em] text-[#16A34A]/80 mb-2">
                 Com override aplicado
               </p>
               <div className="space-y-2 text-sm">
@@ -533,24 +533,24 @@ export default function EventOverrides({ brandDna, onChange, readOnly }: {
                   return (
                     <>
                       <p>
-                        <span className="font-medium text-[MUTED]">Primária:</span>{" "}
-                        <span className="text-[FG]">{effective.palette.primary[0] || "não definida"}</span>
+                        <span className="font-medium text-[#A69C87]">Primária:</span>{" "}
+                        <span className="text-[#F5F0E4]">{effective.palette.primary[0] || "não definida"}</span>
                       </p>
                       <p>
-                        <span className="font-medium text-[MUTED]">Secundária:</span>{" "}
-                        <span className="text-[FG]">{effective.palette.secondary[0] || "não definida"}</span>
+                        <span className="font-medium text-[#A69C87]">Secundária:</span>{" "}
+                        <span className="text-[#F5F0E4]">{effective.palette.secondary[0] || "não definida"}</span>
                       </p>
                       <p>
-                        <span className="font-medium text-[MUTED]">Fonte título:</span>{" "}
-                        <span className="text-[FG]">{effective.typography.headline || "não definida"}</span>
+                        <span className="font-medium text-[#A69C87]">Fonte título:</span>{" "}
+                        <span className="text-[#F5F0E4]">{effective.typography.headline || "não definida"}</span>
                       </p>
                       <p>
-                        <span className="font-medium text-[MUTED]">Fonte corpo:</span>{" "}
-                        <span className="text-[FG]">{effective.typography.body || "não definida"}</span>
+                        <span className="font-medium text-[#A69C87]">Fonte corpo:</span>{" "}
+                        <span className="text-[#F5F0E4]">{effective.typography.body || "não definida"}</span>
                       </p>
                       <p>
-                        <span className="font-medium text-[MUTED]">Mood:</span>{" "}
-                        <span className="text-[FG]">{effective.imagery.mood.join(", ") || "não definido"}</span>
+                        <span className="font-medium text-[#A69C87]">Mood:</span>{" "}
+                        <span className="text-[#F5F0E4]">{effective.imagery.mood.join(", ") || "não definido"}</span>
                       </p>
                     </>
                   );

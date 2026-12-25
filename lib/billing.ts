@@ -141,7 +141,21 @@ async function getPaddleClient() {
   });
 }
 
+export class BillingNotConfiguredError extends Error {}
+
+const PLACEHOLDER_PRICE_IDS = new Set(["pri_free", "pri_pro", "pri_church"]);
+
+export function isBillingConfigured(planId: string): boolean {
+  const plan = getPlan(planId);
+  return Boolean(process.env.PADDLE_API_KEY) && !PLACEHOLDER_PRICE_IDS.has(plan.paddleProductId);
+}
+
 export async function createPaddleCheckout(orgId: string, planId: string, userEmail: string): Promise<string> {
+  if (!isBillingConfigured(planId)) {
+    throw new BillingNotConfiguredError(
+      "Cobrança ainda não configurada: falta a conta Paddle e os IDs reais dos planos (PADDLE_API_KEY e PADDLE_PRODUCT_*). Nenhuma cobrança foi feita."
+    );
+  }
   const paddle = await getPaddleClient();
   const plan = getPlan(planId);
 
