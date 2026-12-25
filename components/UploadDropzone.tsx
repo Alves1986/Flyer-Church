@@ -60,7 +60,7 @@ export default function UploadDropzone({
 
   return (
     <div>
-      <p className="mb-2 text-sm font-medium text-[FG]">{label}</p>
+      <p className="mb-2 text-sm font-medium text-[#F5F0E4]">{label}</p>
       <div
         onDragOver={(e) => {
           e.preventDefault();
@@ -75,9 +75,9 @@ export default function UploadDropzone({
         onClick={() => !value && inputRef.current?.click()}
         className={`relative overflow-hidden rounded-2xl border-2 transition-all duration-200 ${aspectRatioClass} ${
           value
-            ? "border-[GOLD]/30 bg-[SURFACE]"
-            : "cursor-pointer border-dashed border-[GOLD]/25 hover:border-[GOLD]/50 hover:bg-[GOLD]/3"
-        } ${dragging ? "border-[GOLD_DARK] bg-[GOLD]/6 shadow-[0_0_20px_rgba(184,134,11,0.2)]" : ""}`}
+            ? "border-[#B8860B]/30 bg-[#12100C]"
+            : "cursor-pointer border-dashed border-[#B8860B]/25 hover:border-[#B8860B]/50 hover:bg-[#B8860B]/3"
+        } ${dragging ? "border-[#9A6B08] bg-[#B8860B]/6 shadow-[0_0_20px_rgba(184,134,11,0.2)]" : ""}`}
       >
         <input
           ref={inputRef}
@@ -103,15 +103,15 @@ export default function UploadDropzone({
                 e.stopPropagation();
                 onChange(null);
               }}
-              className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[INK]/80 text-[FG] ring-1 ring-[GOLD]/30 backdrop-blur-sm"
+              className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#0B0A08]/80 text-[#F5F0E4] ring-1 ring-[#B8860B]/30 backdrop-blur-sm"
             >
               <X size={14} />
             </motion.button>
           </>
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-2 px-4 text-center">
-            <ImagePlus className="text-[GOLD]/70" size={22} />
-            <p className="text-xs text-[MUTED]">
+            <ImagePlus className="text-[#B8860B]/70" size={22} />
+            <p className="text-xs text-[#A69C87]">
               {hint ?? "Arraste uma imagem ou clique para enviar"}
             </p>
           </div>

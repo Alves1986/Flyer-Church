@@ -144,7 +144,7 @@ export default function FontPicker({ value, onChange, label, placeholder = "Busc
   return (
     <div className="relative" ref={pickerRef}>
       {label && (
-        <label className="mb-1.5 block text-xs font-medium text-[MUTED]">
+        <label className="mb-1.5 block text-xs font-medium text-[#A69C87]">
           {label}
         </label>
       )}
@@ -156,7 +156,7 @@ export default function FontPicker({ value, onChange, label, placeholder = "Busc
             setOpen(!open);
             if (!open) setQuery("");
           }}
-          className="w-full h-10 rounded-xl border-2 border-[BORDER]/15 bg-[SURFACE]/70 px-4 py-2.5 text-sm text-[FG] text-left outline-none transition-colors hover:border-[GOLD]/30 focus:border-[#B8860B]/50 flex items-center justify-between"
+          className="w-full h-10 rounded-xl border-2 border-[#2A2418]/15 bg-[#12100C]/70 px-4 py-2.5 text-sm text-[#F5F0E4] text-left outline-none transition-colors hover:border-[#B8860B]/30 focus:border-[#B8860B]/50 flex items-center justify-between"
           aria-expanded={open}
           aria-haspopup="listbox"
         >
@@ -170,7 +170,7 @@ export default function FontPicker({ value, onChange, label, placeholder = "Busc
             {displayValue || placeholder}
           </span>
           <ChevronDown
-            className={`h-4 w-4 text-[MUTED] transition-transform ${open ? "rotate-180" : ""}`}
+            className={`h-4 w-4 text-[#A69C87] transition-transform ${open ? "rotate-180" : ""}`}
           />
         </button>
 
@@ -180,26 +180,26 @@ export default function FontPicker({ value, onChange, label, placeholder = "Busc
               initial={{ opacity: 0, y: -8, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.95 }}
-              className="absolute z-20 mt-1.5 w-full max-h-96 rounded-2xl border-2 border-[BORDER]/15 bg-[SURFACE]/95 shadow-[0_20px_50px_-12px_#B8860B/10] backdrop-blur-sm overflow-hidden"
+              className="absolute z-20 mt-1.5 w-full max-h-96 rounded-2xl border-2 border-[#2A2418]/15 bg-[#12100C]/95 shadow-[0_20px_50px_-12px_#B8860B/10] backdrop-blur-sm overflow-hidden"
               style={{ top: "100%", left: 0 }}
             >
-              <div className="p-3 border-b-2 border-[BORDER]/10">
+              <div className="p-3 border-b-2 border-[#2A2418]/10">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[MUTED]" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A69C87]" />
                   <input
                     ref={inputRef}
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder={placeholder}
-                    className="w-full rounded-xl border-2 border-[BORDER]/15 bg-[SURFACE]/70 pl-10 pr-4 py-2 text-sm text-[FG] outline-none focus:border-[#B8860B]/50"
+                    className="w-full rounded-xl border-2 border-[#2A2418]/15 bg-[#12100C]/70 pl-10 pr-4 py-2 text-sm text-[#F5F0E4] outline-none focus:border-[#B8860B]/50"
                   />
                 </div>
               </div>
 
               {loading && (
-                <div className="p-4 flex items-center justify-center gap-2 text-[MUTED]">
-                  <Loader2 className="h-5 w-5 animate-spin text-[GOLD]" />
+                <div className="p-4 flex items-center justify-center gap-2 text-[#A69C87]">
+                  <Loader2 className="h-5 w-5 animate-spin text-[#B8860B]" />
                   Carregando fontes...
                 </div>
               )}
@@ -212,7 +212,7 @@ export default function FontPicker({ value, onChange, label, placeholder = "Busc
 
               <div className="max-h-[400px] overflow-y-auto p-2">
                 {filteredFonts.length === 0 && !loading && (
-                  <div className="p-4 text-center text-xs text-[MUTED]">
+                  <div className="p-4 text-center text-xs text-[#A69C87]">
                     Nenhuma fonte encontrada
                   </div>
                 )}
@@ -224,22 +224,22 @@ export default function FontPicker({ value, onChange, label, placeholder = "Busc
                       onClick={() => handleSelect(font)}
                       className={`w-full px-3 py-2.5 rounded-xl text-left text-sm transition-colors ${
                         font.family === displayValue
-                          ? "bg-[GOLD]/10 text-[GOLD_DARK]"
-                          : "text-[FG] hover:bg-[GOLD]/5"
+                          ? "bg-[#B8860B]/10 text-[#9A6B08]"
+                          : "text-[#F5F0E4] hover:bg-[#B8860B]/5"
                       }`}
                       style={{ fontFamily: `'${font.family}', system-ui` }}
                     >
                       <div className="flex items-center justify-between">
                         <span>{font.family}</span>
                         {font.family === displayValue && (
-                          <Check className="h-4 w-4 text-[GOLD] flex-shrink-0 ml-2" />
+                          <Check className="h-4 w-4 text-[#B8860B] flex-shrink-0 ml-2" />
                         )}
                       </div>
-                      <div className="flex items-center gap-1.5 mt-0.5 text-[10px] text-[MUTED]">
-                        <span className="px-1.5 py-0.5 rounded bg-[GOLD]/10">
+                      <div className="flex items-center gap-1.5 mt-0.5 text-[10px] text-[#A69C87]">
+                        <span className="px-1.5 py-0.5 rounded bg-[#B8860B]/10">
                           {getCategoryLabel(font.category)}
                         </span>
-                        <span className="px-1.5 py-0.5 rounded bg-[GOLD]/10">
+                        <span className="px-1.5 py-0.5 rounded bg-[#B8860B]/10">
                           {font.variants.slice(0, 3).join(", ")}
                           {font.variants.length > 3 ? "…" : ""}
                         </span>
@@ -250,7 +250,7 @@ export default function FontPicker({ value, onChange, label, placeholder = "Busc
               </div>
 
               {allowCustom && (
-                <div className="border-t-2 border-[BORDER]/10 p-3">
+                <div className="border-t-2 border-[#2A2418]/10 p-3">
                   <button
                     type="button"
                     onClick={() => {
@@ -258,7 +258,7 @@ export default function FontPicker({ value, onChange, label, placeholder = "Busc
                       setSelectedFont(null);
                       setOpen(false);
                     }}
-                    className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-sm text-[MUTED] hover:text-[GOLD_DARK] hover:bg-[GOLD]/5 transition-colors"
+                    className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-sm text-[#A69C87] hover:text-[#9A6B08] hover:bg-[#B8860B]/5 transition-colors"
                   >
                     Usar valor personalizado: {value || "nenhum"}
                   </button>
